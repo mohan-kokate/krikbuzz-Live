@@ -1,0 +1,39 @@
+x-node: &node
+  build: .
+  restart: unless-stopped
+  depends_on:
+    redis:
+      condition: service_healthy
+  volumes:
+    - scores:/app/data
+  environment: &settings
+    PORT: 3000
+    REDIS_URL: redis://redis:6379
+    LLM_URL: ${LLM_URL:-}
+    LLM_MODEL: ${LLM_MODEL:-}
+    LLM_KEY: ${LLM_KEY:-}
+    LLM_LOCAL: ${LLM_LOCAL:-}
+    VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+    VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+services:
+  api:
+    <<: *node
+    ports: ["3000:3000"]
+  second:
+    <<: *node
+    profiles: [scale]
+    ports: ["3001:3000"]
+    environment:
+      <<: *settings
+      SIMULATOR: "off"
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+volumes:
+  scores:

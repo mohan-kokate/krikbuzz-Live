@@ -1,0 +1,30 @@
+# Optional local inference. Pulls the model into a named volume on the first run.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes: [models:/root/.ollama]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  model:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull", "qwen2.5:1.5b"]
+  api:
+    depends_on:
+      model:
+        condition: service_completed_successfully
+    environment:
+      LLM_URL: http://ollama:11434/v1/chat/completions
+      LLM_MODEL: qwen2.5:1.5b
+      LLM_LOCAL: "1"
+      LLM_KEY: ""
+volumes:
+  models:

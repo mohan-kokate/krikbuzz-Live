@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+data
+.openai
+node_modules
+dist
+*.bundle
+*.sqlite*

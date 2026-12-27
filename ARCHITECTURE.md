@@ -78,4 +78,6 @@ _To be completed before submission._
 
 | Tool | Used for | What I checked or changed |
 | --- | --- | --- |
-| | | |
+| Claude | Drafted ARCHITECTURE.md from the code | [what you checked or edited] |
+| Claude | Compared hosting options for deployment | [e.g. deployed on Railway and tested the live link] |
+| [tool that helped write the code] | [e.g. server, UI, tests] | [e.g. ran the app and tests, fixed ...] |

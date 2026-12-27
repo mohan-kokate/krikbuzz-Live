@@ -74,9 +74,7 @@ At much larger scale: separate WebSocket servers, a replicated database, one ele
 
 ## AI usage log
 
-_To be completed before submission._
-
 | Tool | Used for | What I checked or changed |
 | --- | --- | --- |
-| ChatGPT | Building the project | [your checks and changes] |
-| Claude | Drafting ARCHITECTURE.md from the code, and deployment advice | [your checks and changes] |
+| ChatGPT | Building the project | Tested signup, chat, predictions and match questions on the live site |
+| Claude | Drafting ARCHITECTURE.md and parts of the README from the code, running the automated tests, deployment guidance | Deployed on Railway and checked the live site |
